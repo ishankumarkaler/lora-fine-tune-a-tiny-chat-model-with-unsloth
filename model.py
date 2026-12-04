@@ -33,8 +33,21 @@ def count_total_parameters(model):
         param_count += param.numel()
     return param_count
 
-# Step 3 - is_model_4bit_quantized (not yet solved)
-# TODO: implement
+# Step 3 - is_model_4bit_quantized
+import bitsandbytes as bnb
+
+def is_model_4bit_quantized(model):
+    """Return True if any submodule of `model` is a bitsandbytes 4-bit linear layer."""
+    # TODO: walk the model's submodules and check for a bitsandbytes Linear4bit instance
+    for name, module in model.named_modules():
+        if name == "":
+            continue
+        has_4bit_layers = any(
+            isinstance(m, bnb.nn.Linear4bit) for m in module.modules()
+        )
+        if has_4bit_layers:
+            return True
+    return False
 
 # Step 4 - ensure_pad_token (not yet solved)
 # TODO: implement
