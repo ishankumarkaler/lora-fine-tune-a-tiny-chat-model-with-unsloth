@@ -148,8 +148,10 @@ def build_text_dataset(texts):
         "text": texts
     })
 
-# Step 13 - tokenize_text (not yet solved)
-# TODO: implement
+# Step 13 - tokenize_text
+def tokenize_text(tokenizer, text):
+    """Tokenize a single string and return a list[int] of input ids."""
+    return tokenizer(text)["input_ids"]
 
 # Step 14 - count_tokens (not yet solved)
 # TODO: implement
