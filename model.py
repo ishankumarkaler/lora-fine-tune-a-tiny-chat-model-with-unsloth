@@ -157,8 +157,13 @@ def format_all_examples(examples):
 # Step 17 - run_sft_training (not yet solved)
 # TODO: implement
 
-# Step 18 - switch_to_inference_mode (not yet solved)
-# TODO: implement
+# Step 18 - switch_to_inference_mode
+from unsloth import FastLanguageModel
+
+def switch_to_inference_mode(model):
+    """Switch the LoRA-tuned model into Unsloth's fast inference mode and return it."""
+    model = FastLanguageModel.for_inference(model)
+    return model
 
 # Step 19 - build_chat_prompt (not yet solved)
 # TODO: implement
