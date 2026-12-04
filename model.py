@@ -148,8 +148,30 @@ def format_all_examples(examples):
 # Step 14 - count_tokens (not yet solved)
 # TODO: implement
 
-# Step 15 - build_training_arguments (not yet solved)
-# TODO: implement
+# Step 15 - build_training_arguments
+from transformers import TrainingArguments
+import torch
+
+def build_training_arguments(output_dir='./sft_out', max_steps=5, learning_rate=2e-4):
+    """Return featherweight TrainingArguments for the SFT run."""
+
+    cuda_available = torch.cuda.is_available()
+    use_bf16 = cuda_available and torch.cuda.is_bf16_supported()
+
+    training_args = TrainingArguments(
+        output_dir=output_dir,
+        max_steps=max_steps,
+        per_device_train_batch_size=1,
+        gradient_accumulation_steps=1,
+        learning_rate=learning_rate,
+        optim='adamw_8bit',
+        logging_steps=1,
+        bf16=use_bf16,
+        fp16=not use_bf16,
+        report_to='none'
+    )
+
+    return training_args
 
 # Step 16 - build_sft_trainer (not yet solved)
 # TODO: implement

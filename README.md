@@ -24,7 +24,7 @@ python scaffold.py
 - [ ] **12.** build_text_dataset
 - [ ] **13.** tokenize_text
 - [ ] **14.** count_tokens
-- [ ] **15.** build_training_arguments
+- [x] **15.** build_training_arguments
 - [ ] **16.** build_sft_trainer
 - [ ] **17.** run_sft_training
 - [x] **18.** switch_to_inference_mode
