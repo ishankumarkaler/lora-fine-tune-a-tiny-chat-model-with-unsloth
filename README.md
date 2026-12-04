@@ -21,11 +21,11 @@ python scaffold.py
 - [x] **9.** build_instruction_examples
 - [x] **10.** format_instruction_example
 - [x] **11.** format_all_examples
-- [ ] **12.** build_text_dataset
+- [x] **12.** build_text_dataset
 - [ ] **13.** tokenize_text
 - [ ] **14.** count_tokens
 - [x] **15.** build_training_arguments
-- [ ] **16.** build_sft_trainer
+- [x] **16.** build_sft_trainer
 - [ ] **17.** run_sft_training
 - [x] **18.** switch_to_inference_mode
 - [ ] **19.** build_chat_prompt
