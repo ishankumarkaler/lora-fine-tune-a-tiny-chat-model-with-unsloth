@@ -201,8 +201,11 @@ def build_sft_trainer(model, tokenizer, dataset, training_args, max_seq_length=2
 
     return trainer
 
-# Step 17 - run_sft_training (not yet solved)
-# TODO: implement
+# Step 17 - run_sft_training
+def run_sft_training(trainer):
+    """Run a few SFT steps and return the final training loss as a float."""
+    out = trainer.train()
+    return float(out.training_loss)
 
 # Step 18 - switch_to_inference_mode
 from unsloth import FastLanguageModel
