@@ -100,8 +100,31 @@ def trainable_fraction(trainable_count, total_count):
         return 0
     return trainable_count/total_count
 
-# Step 9 - build_instruction_examples (not yet solved)
-# TODO: implement
+# Step 9 - build_instruction_examples
+def build_instruction_examples():
+    """Return a small list of {'instruction', 'response'} dicts for SFT."""
+    return [
+        {
+            "instruction": "What is Python?",
+            "response": "Python is a high-level, general-purpose programming language known for its readability and simplicity."
+        },
+        {
+            "instruction": "Write a Python function to add two numbers.",
+            "response": "def add(a, b):\n    return a + b"
+        },
+        {
+            "instruction": "What is machine learning?",
+            "response": "Machine learning is a branch of artificial intelligence that enables computers to learn patterns from data and make predictions."
+        },
+        {
+            "instruction": "How do I reverse a string in Python?",
+            "response": "You can reverse a string using slicing: reversed_string = text[::-1]"
+        },
+        {
+            "instruction": "Give me a tip for writing clean code.",
+            "response": "Use meaningful variable names, keep functions small, and avoid unnecessary code duplication."
+        }
+    ]
 
 # Step 10 - format_instruction_example (not yet solved)
 # TODO: implement
